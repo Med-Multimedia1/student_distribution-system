@@ -1,0 +1,123 @@
+ <!DOCTYPE html>
+ <html>
+    <body>
+
+       <header class="topbar">
+    <img src="background.png" class="logo">
+    <h2>SAVANNA COLLEGE OF EDUCATION - DABOYA</h2>
+</header>
+
+        <head>
+           
+            <title>SAVANNA COLLEGE OF EDUCATION STUDENT FAIR DISTRIBUTION</title>
+            <meta charset="UTF-8">
+            <h4><p class="intro">
+<p>
+    
+This Student Fair Distribution System is designed to support the Assessment Office in allocating students evenly and transparently to approved centres or locations.  
+The system ensures fairness by automatically distributing students based on the number of available places.  
+Kindly enter the required details below to generate and download the distribution results.
+</p>
+
+            
+            
+<h2><marquee>STUDENT DISTRIBUTION PAGE</marquee></h2>
+            
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>Student Distribution</title>
+</head>
+
+<h3>STUDENT NAME  (one per line) </h3>
+<textarea id="students" rows="8" cols="40"></textarea>
+
+<h3>PLACES (one per line)</h3>
+<textarea id="places" rows="5" cols="40"></textarea>
+
+<br><br>
+<button onclick="distribute()">Distribute</button>
+
+<div id="result"></div>
+
+<script>
+function distribute() {
+    var students = document.getElementById("students").value.split("\n");
+    var places = document.getElementById("places").value.split("\n");
+
+    var output = "";
+
+    for (var p = 0; p < places.length; p++) {
+        if (places[p].trim() != "") {
+            output += "<h4>" + places[p] + "</h4>";
+            
+            for (var s = p; s < students.length; s += places.length) {
+                if (students[s].trim() != "") {
+                    output += students[s] + "<br>";
+                }
+            }
+        }
+    }
+
+    document.getElementById("result").innerHTML = output;
+}
+</script>
+
+
+
+
+
+
+<!-- Download button OUTSIDE header -->
+<button id="downloadBtn" onclick="downloadResults()">Download Results</button>
+
+<script>
+const downloadBtn = document.getElementById("downloadBtn");
+downloadBtn.style.display = "none"; // hide initially
+
+function distribute() {
+    var students = document.getElementById("students").value.split("\n");
+    var places = document.getElementById("places").value.split("\n");
+
+    var output = "";
+
+    for (var p = 0; p < places.length; p++) {
+        if (places[p].trim() != "") {
+            output += "<h4>" + places[p] + "</h4>";
+            
+            for (var s = p; s < students.length; s += places.length) {
+                if (students[s].trim() != "") {
+                    output += students[s] + "<br>";
+                }
+            }
+        }
+    }
+
+    document.getElementById("result").innerHTML = output;
+
+    // show download button after distribution
+    downloadBtn.style.display = "inline-block";
+}
+
+function downloadResults() {
+    var content = document.getElementById("result").innerText;
+    if(content.trim() === "") {
+        alert("No distribution to download yet!");
+        return;
+    }
+
+    var blob = new Blob([content], { type: "text/plain" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Student_Distribution.txt";
+    link.click();
+}
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
+        </head>
+    </body>
+ </html>
